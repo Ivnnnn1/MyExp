@@ -2,15 +2,15 @@ import { StyleSheet } from 'react-native';
 
 export const globalTheme = {
     colors: {
-        primary: '#007AFF',
+        primary: '#4F46E5', // Modern Indigo
         background: '#ffffff',
-        surface: '#f8f9fa', // Lighter gray for the background so the white card pops
-        text: '#1c1c1e',
-        textLight: '#8e8e93',
-        border: '#e5e5ea',  // Soft border for separators
-        danger: '#ff3b30',
-        success: '#34c759',
-        avatarBg: '#e5f0ff', // Very light blue for avatars
+        surface: '#F3F4F6', // Softer gray background
+        text: '#111827', // Near black for high readability
+        textLight: '#6B7280', // Slate gray for subtitles
+        border: '#E5E7EB',
+        danger: '#EF4444',
+        success: '#10B981',
+        avatarBg: '#E0E7FF',
     },
     spacing: {
         xs: 4,
@@ -23,14 +23,18 @@ export const globalTheme = {
 };
 
 export const globalStyles = StyleSheet.create({
-    // Main Screen Container
+    // ==========================================
+    // Main Layout
+    // ==========================================
     screen: {
         flex: 1,
         backgroundColor: globalTheme.colors.surface,
         padding: globalTheme.spacing.l,
     },
-    
+
+    // ==========================================
     // Typography
+    // ==========================================
     headerContainer: {
         alignItems: 'center',
         marginBottom: globalTheme.spacing.xl,
@@ -45,35 +49,36 @@ export const globalStyles = StyleSheet.create({
     },
     title: {
         fontSize: 32,
-        fontWeight: 'bold',
+        fontWeight: '800',
         color: globalTheme.colors.text,
+        letterSpacing: -0.5,
     },
-    subTitle:{
+    subTitle: {
         fontSize: 16,
-        fontWeight: 'bold',
+        fontWeight: '700',
         color: globalTheme.colors.text,
     },
 
-    // Card Container
+    // ==========================================
+    // Welcome Screen (Members Card)
+    // ==========================================
     card: {
         backgroundColor: globalTheme.colors.background,
         borderRadius: 24,
         padding: globalTheme.spacing.l,
+        marginBottom: globalTheme.spacing.xl,
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.08,
+        shadowOpacity: 0.05,
         shadowRadius: 16,
-        elevation: 4, // Android shadow
-        marginBottom: globalTheme.spacing.xl,
+        elevation: 4,
     },
     cardTitle: {
         fontSize: 18,
-        fontWeight: '600',
+        fontWeight: '700',
         color: globalTheme.colors.text,
         marginBottom: globalTheme.spacing.m,
     },
-
-    // List Items
     memberItem: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -82,7 +87,7 @@ export const globalStyles = StyleSheet.create({
         borderBottomColor: globalTheme.colors.border,
     },
     memberItemLast: {
-        borderBottomWidth: 0, // Removes the line for the last item
+        borderBottomWidth: 0,
     },
     avatar: {
         width: 44,
@@ -95,16 +100,14 @@ export const globalStyles = StyleSheet.create({
     },
     avatarText: {
         color: globalTheme.colors.primary,
-        fontWeight: 'bold',
+        fontWeight: '800',
         fontSize: 16,
     },
     memberName: {
         fontSize: 16,
-        fontWeight: '500',
+        fontWeight: '600',
         color: globalTheme.colors.text,
     },
-
-    // Custom Button
     primaryButton: {
         backgroundColor: globalTheme.colors.primary,
         borderRadius: 16,
@@ -119,249 +122,260 @@ export const globalStyles = StyleSheet.create({
     primaryButtonText: {
         color: '#ffffff',
         fontSize: 17,
-        fontWeight: 'bold',
+        fontWeight: '700',
     },
 
-    // Home Screen Styles
+    // ==========================================
+    // Home Screen
+    // ==========================================
     homeHeader: {
         marginBottom: globalTheme.spacing.l,
     },
-
-
-// Home Card
     homeCard: {
-        backgroundColor: '#4A148C', // Deep dark violet
+        backgroundColor: '#1E1B4B', // Deep Indigo
         borderRadius: 24,
         padding: globalTheme.spacing.l,
-        shadowColor: '#2a0657', // Tinting the shadow matches the card for a premium glow
-        shadowOffset: { width: 10, height: 20 },
-        shadowOpacity: 0.50, // Increased slightly so the dark shadow is visible
-        shadowRadius: 16,
-        elevation: 12, // Increased slightly for Android
         marginBottom: globalTheme.spacing.xl,
+        shadowColor: '#1E1B4B',
+        shadowOffset: { width: 0, height: 10 },
+        shadowOpacity: 0.3,
+        shadowRadius: 20,
+        elevation: 8,
     },
-
-    homeCardNetworth:{
-        fontSize: 16,
-        color: '#ffffff',
+    homeCardNetworth: {
+        fontSize: 15,
+        fontWeight: '600',
+        color: '#C7D2FE',
     },
-    homeCardBalance:{
-        marginTop: globalTheme.spacing.m,
-        fontSize: 42,
-        fontWeight: 'bold',
-        color: '#ffffff'
-    },
-    homeCardPercentage:{
+    homeCardBalance: {
         marginTop: globalTheme.spacing.s,
-        fontSize: 12,
-        fontWeight: 'bold',
-        color: '#34c759',
+        fontSize: 40,
+        fontWeight: '800',
+        color: '#ffffff',
+        letterSpacing: -1,
+    },
+    homeCardPercentage: {
+        marginTop: globalTheme.spacing.s,
+        fontSize: 13,
+        fontWeight: '700',
     },
 
-// Home Recent Transaction Container
+    // ==========================================
+    // Transaction Lists (Home & History)
+    // ==========================================
     recentTransaction: {
         backgroundColor: globalTheme.colors.background,
-        borderRadius: 24,
-        padding: globalTheme.spacing.m, // Slightly tighter padding looks better for lists
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 }, // Softened the shadow to match the clean look
-        shadowOpacity: 0.05,
-        shadowRadius: 10,
-        elevation: 2, 
+        borderRadius: 20,
+        padding: globalTheme.spacing.m,
         marginBottom: globalTheme.spacing.s,
-        
-        // This makes it a row with space between the left and right groups
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.03,
+        shadowRadius: 8,
+        elevation: 2,
     },
-    
-    // Left Group
     transactionLeft: {
         flexDirection: 'row',
         alignItems: 'center',
+        flex: 1,
     },
     transactionTitle: {
-        fontSize: 17,
-        fontWeight: '600',
+        fontSize: 16,
+        fontWeight: '700',
         color: globalTheme.colors.text,
-        marginBottom: 4,
+        marginBottom: 2,
     },
     transactionSubtitle: {
-        fontSize: 14,
+        fontSize: 13,
         color: globalTheme.colors.textLight,
-        fontWeight: '400',
+        fontWeight: '500',
     },
-    
-    // Right Group (Amounts)
     transactionRight: {
-        alignItems: 'flex-end', // Aligns the text to the right side
+        alignItems: 'flex-end',
     },
     transactionAmount: {
-        fontSize: 17,
-        fontWeight: '500',
+        fontSize: 16,
+        fontWeight: '700',
         color: globalTheme.colors.text,
     },
 
-
-// Inside globalStyles = StyleSheet.create({ ... })
-
-    // Container for the selector tabs
+    // ==========================================
+    // Transaction Screen (Add New)
+    // ==========================================
     transactionTypeCard: {
         backgroundColor: globalTheme.colors.background,
-        borderRadius: 24,
-        padding: 6, // Tighter padding for a pill container look
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.05,
-        shadowRadius: 10,
-        elevation: 2, 
+        borderRadius: 20,
+        padding: 6,
         marginBottom: globalTheme.spacing.m,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.03,
+        shadowRadius: 8,
+        elevation: 2,
     },
-
-    // Individual tab button style
     typeButton: {
         flex: 1,
         paddingVertical: 12,
         alignItems: 'center',
-        borderRadius: 18,
+        borderRadius: 14,
     },
-
-    // Text active state
     activeText: {
         color: '#ffffff',
-        fontWeight: 'bold',
+        fontWeight: '700',
     },
-
-    // Text inactive state
     inactiveText: {
         color: globalTheme.colors.textLight,
-        fontWeight: '500',
+        fontWeight: '600',
     },
 
-
-    // Container for the amount card
     transactionAmountCard: {
         backgroundColor: globalTheme.colors.background,
         borderRadius: 24,
         padding: globalTheme.spacing.l,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.05,
-        shadowRadius: 10,
-        elevation: 2, 
+        paddingVertical: globalTheme.spacing.xl,
         marginBottom: globalTheme.spacing.m,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        paddingVertical: globalTheme.spacing.xxl,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.03,
+        shadowRadius: 8,
+        elevation: 2,
     },
-
-    // Plus and Minus button styling
     amountBtn: {
-        width: 44,
-        height: 44,
-        borderRadius: 22,
+        width: 48,
+        height: 48,
+        borderRadius: 24,
         backgroundColor: globalTheme.colors.surface,
         justifyContent: 'center',
         alignItems: 'center',
     },
-
     amountBtnText: {
-        fontSize: 22,
-        fontWeight: 'bold',
-        color: globalTheme.colors.text,
+        fontSize: 24,
+        fontWeight: '600',
+        color: globalTheme.colors.primary,
     },
-
-    // Labels inside the amount card
     amountCardLabel: {
         fontSize: 12,
         color: globalTheme.colors.textLight,
-        fontWeight: '600',
-        marginBottom: 4,
-        letterSpacing: 1,
+        fontWeight: '700',
+        marginBottom: 6,
+        letterSpacing: 1.5,
     },
-
     amountCardValue: {
-        fontSize: 24,
-        fontWeight: 'bold',
+        fontSize: 32,
+        fontWeight: '800',
         color: globalTheme.colors.text,
+        letterSpacing: -1,
     },
 
     catagory: {
-        fontSize: 12,
-        fontWeight: 'bold',
+        fontSize: 13,
+        fontWeight: '700',
+        color: globalTheme.colors.textLight,
         marginTop: globalTheme.spacing.m,
+        marginBottom: globalTheme.spacing.s,
     },
-
     catagorySelection: {
         backgroundColor: globalTheme.colors.background,
-        borderRadius: 24,
-        padding: 10, // Tighter padding for a pill container look
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.05,
-        shadowRadius: 10,
-        elevation: 2, 
-        marginBottom: globalTheme.spacing.m,
+        borderRadius: 16,
+        padding: 12,
+        marginBottom: globalTheme.spacing.s,
         flexDirection: 'column',
         alignItems: 'center',
         flex: 1,
+        borderWidth: 1,
+        borderColor: globalTheme.colors.border,
     },
-
     catagoryColumn: {
         flexDirection: 'row',
+        gap: 8,
     },
-
     categoryList: {
         justifyContent: 'space-evenly',
         alignItems: 'center',
-        paddingTop: 10,
     },
 
     descripText: {
         backgroundColor: globalTheme.colors.background,
-        borderRadius: 20,
-        padding: 20, // Tighter padding for a pill container look
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.05,
-        shadowRadius: 10,
-        paddingVertical: globalTheme.spacing.l,
+        borderRadius: 16,
+        padding: 16,
+        marginTop: globalTheme.spacing.s,
+        borderWidth: 1,
+        borderColor: globalTheme.colors.border,
     },
-
     dateSelection: {
         flexDirection: 'row',
-        alignContent: 'space-evenly',
-        gap: 5,
+        gap: 8,
         marginTop: globalTheme.spacing.m,
     },
-
     dateBox: {
         backgroundColor: globalTheme.colors.background,
-        borderRadius: 20,
-        padding: 20, // Tighter padding for a pill container look
-        shadowColor: '#000',
-        shadowOffset: { width: 10, height: 10 },
-        shadowOpacity: 1,
-        shadowRadius: 10,
-        paddingHorizontal: globalTheme.spacing.l,
+        borderRadius: 16,
+        padding: 16,
+        textAlign: 'center',
         flex: 1,
+        borderWidth: 1,
+        borderColor: globalTheme.colors.border,
     },
-
     saveTrans: {
         backgroundColor: globalTheme.colors.primary,
         borderRadius: 16,
         paddingVertical: 18,
         alignItems: 'center',
+        marginTop: globalTheme.spacing.xl,
         shadowColor: globalTheme.colors.primary,
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.3,
         shadowRadius: 8,
         elevation: 4,
-        marginTop: globalTheme.spacing.xl,    
-    }
+    },
+
+    // ==========================================
+    // History Screen
+    // ==========================================
+    historySummary: {
+        backgroundColor: globalTheme.colors.background,
+        borderRadius: 20,
+        padding: globalTheme.spacing.m,
+        flexDirection: 'row',
+        marginBottom: globalTheme.spacing.m,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.03,
+        shadowRadius: 8,
+        elevation: 2,
+    },
+    historySummaryLabel: {
+        fontSize: 13,
+        color: globalTheme.colors.textLight,
+        fontWeight: '700',
+        marginBottom: 4,
+        textTransform: 'uppercase',
+    },
+    historySummaryValue: {
+        fontSize: 20,
+        fontWeight: '800',
+    },
+    filterRow: {
+        flexDirection: 'row',
+        gap: 8,
+        marginBottom: globalTheme.spacing.m,
+    },
+    filterButton: {
+        flex: 1,
+        paddingVertical: 10,
+        borderRadius: 12,
+        alignItems: 'center',
+        backgroundColor: globalTheme.colors.background,
+        borderWidth: 1,
+        borderColor: globalTheme.colors.border,
+    },
 });

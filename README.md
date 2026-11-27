@@ -1,56 +1,113 @@
-# Welcome to your Expo app 👋
+```markdown
+# 💸 Expense Tracker - MCO 1 Group 4
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A simple, intuitive mobile application built with **React Native** and **Expo** to help users manage their daily finances. Track your income and expenses, categorize your spending, and visualize your net worth effortlessly.
 
-## Get started
+---
 
-1. Install dependencies
+## ✨ Features
+- **Dashboard Overview:** View your total Net Worth and a 30-day financial trend percentage.
+- **Transactions Management:** Add new income or expense entries with amounts, dates, descriptions, and categories.
+- **Dynamic Categories:** Choose from predefined expense and income categories, each with its own custom icon and color.
+- **Transaction History:** View all past transactions with the ability to filter by *All*, *Income*, or *Expense*.
+- **Delete Transactions:** Long-press any transaction in the History tab to delete it.
+- **Offline Persistence:** All data is saved locally on the device using `AsyncStorage`, meaning it works without an internet connection and survives app restarts.
+- **Smart UX:** Auto-advancing date inputs, clear form validation, and a friendly "About" screen.
 
+---
+
+## 🛠️ Tech Stack
+- **Framework:** React Native (Expo)
+- **Routing:** Expo Router (File-based routing)
+- **Language:** TypeScript
+- **Storage:** `@react-native-async-storage/async-storage`
+- **Icons:** `@expo/vector-icons` (Ionicons)
+
+---
+
+## 📂 Folder Structure
+```text
+src/
+ ┣ app/
+ ┃ ┣ (tabs)/
+ ┃ ┃ ┣ _layout.tsx      # Bottom Tab Navigation setup
+ ┃ ┃ ┣ Home.tsx         # Dashboard screen
+ ┃ ┃ ┣ Transaction.tsx  # Add transaction form
+ ┃ ┃ ┣ History.tsx      # Transaction list and filters
+ ┃ ┃ ┗ About.tsx        # App info and developers
+ ┃ ┣ _layout.tsx        # Root Stack layout & Context Provider
+ ┃ ┗ index.tsx          # App entry point (redirects to tabs)
+ ┣ constant/
+ ┃ ┗ categories.ts      # Shared category data (keys, icons, colors)
+ ┣ context/
+ ┃ ┗ TransactionContext.tsx # Global state & AsyncStorage logic
+ ┗ styles/
+   ┗ globalTheme.ts     # Centralized colors, spacing, and styles
+```
+
+---
+
+## 🧠 How the Code Works
+
+### 1. Navigation & Routing (`app/` directory)
+*   **`_layout.tsx` (Root):** Wraps the entire app in the `TransactionProvider` so that transaction data is accessible anywhere. It uses a `<Stack>` navigator to switch between the index and the main tabs.
+*   **`index.tsx`:** Acts as the initial entry point. It uses `<Redirect href="/(tabs)/About" />` to instantly send the user into the main app interface, landing on the About tab.
+*   **`(tabs)/_layout.tsx`:** Configures the bottom navigation bar using `Tabs` from Expo Router. It applies the active/inactive colors from our theme and assigns custom `Ionicons` to each tab (Home, Transaction, History, About). 
+
+### 2. Global State Management (`context/TransactionContext.tsx`)
+This is the "brain" of the app. 
+*   **State:** It holds the `transactions` array and a `loading` boolean.
+*   **`AsyncStorage`:** On app load (`useEffect`), it fetches saved data. Whenever data changes (`persist`), it saves the updated array back to the device.
+*   **CRUD Operations:** Exposes `addTransaction` (generates a unique ID and sorts by date) and `deleteTransaction`. 
+*   **Derived Data:** Automatically calculates `totalIncome`, `totalExpense`, and `netWorth` on every render, so screens don't have to.
+
+### 3. Design System (`styles/globalTheme.ts`)
+*   **`globalTheme`:** Holds our core color palette (primary indigo, success green, danger red, etc.) and standard spacing values (xs, s, m, l, xl).
+*   **`globalStyles`:** A massive `StyleSheet` containing every style used in the app. Grouped by screen/component (e.g., Home Screen, Transaction Screen). It also includes the highly customized, tall input boxes for Amount, Description, and Date.
+
+### 4. Shared Constants (`constant/categories.ts`)
+*   Instead of hardcoding categories inside screens, we define them here. 
+*   Each category has a `key` (used in storage), a `label` (display name), an `icon` (Ionicons string), and a `color` (hex code).
+*   It exports `EXPENSE_CATEGORIES` and `INCOME_CATEGORIES`.
+*   It also generates a `Map` called `CATEGORY_BY_KEY` for fast lookups (used heavily in Home and History to find the right icon/color for a transaction).
+
+### 5. Screens Breakdown
+*   **`About.tsx`:** The landing screen. Displays a brief introduction to the app and a mapped list of the developers.
+*   **`Home.tsx`:** The main dashboard. 
+    *   Calculates the 30-day percentage change of the user's net worth using `Date.now()`.
+    *   Displays a recent list (max 5 items) of transactions with colors based on the category.
+    *   Includes an empty state if no transactions exist yet.
+*   **`Transaction.tsx`:** The form to add data.
+    *   Uses a custom toggle for **Expense vs. Income**.
+    *   **Amount:** Sanitizes input to only allow numbers and a single decimal point.
+    *   **Categories:** Splits the active category array into two columns for a clean grid layout. Selected items highlight in the primary color.
+    *   **Date:** Features three inputs (Day, Month, Year). When the user types 2 digits in Day or Month, it auto-advances focus to the next box using `useRef`.
+    *   **Validation:** Alerts the user if the amount is 0, no category is selected, or the date is invalid (e.g., Month 13).
+*   **`History.tsx`:** The full log.
+    *   Calculates the total income and expense at the top.
+    *   Includes filter pills (All, Expense, Income) that show the count of items in each.
+    *   Uses `<ScrollView keyboardShouldPersistTaps="handled">` to ensure taps register correctly even if a keyboard was recently open.
+    *   Long-pressing a transaction triggers an `Alert` to confirm deletion.
+
+---
+
+## 🚀 Getting Started
+
+1. **Install dependencies:**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+2. **Start the Expo development server:**
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. **Open the app:**
+   - Press `a` to open in an Android Emulator.
+   - Press `i` to open in an iOS Simulator.
+   - Scan the QR code with the **Expo Go** app on your physical device.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+--- 
+*Created for MCO 1 Group 4.*
 ```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.

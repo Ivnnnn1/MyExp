@@ -1,0 +1,11 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background -->
+    <rect width="1024" height="1024" rx="224" fill="#4F46E5"/>
+    <!-- Wallet Body -->
+    <path d="M256 352C256 316.654 284.654 288 320 288H704C739.346 288 768 316.654 768 352V672C768 707.346 739.346 736 704 736H320C284.654 736 256 707.346 256 672V352Z" fill="white"/>
+    <!-- Wallet Flap Highlight -->
+    <path d="M256 416H768V512H256V416Z" fill="#E0E7FF"/>
+    <!-- Green Success/Chart Accent -->
+    <circle cx="704" cy="576" r="48" fill="#10B981"/>
+    <path d="M672 576L688 592L736 544" stroke="white" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

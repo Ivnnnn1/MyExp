@@ -109,5 +109,5 @@ This is the "brain" of the app.
    - Scan the QR code with the **Expo Go** app on your physical device.
 
 --- 
-*Created for MCO 1 Group 4.*
+*Created for MCO 2 Group 4.*
 ```
